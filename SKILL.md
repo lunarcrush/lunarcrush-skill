@@ -1,6 +1,6 @@
 ---
 name: lunarcrush
-description: Use LunarCrush to help people understand what is happening across social media and why it matters. Retrieve and explain trending categories and topics, exact keyword activity, cryptocurrencies, stocks, creators, posts, news, historical time series, engagement, mentions, sentiment, social dominance, Galaxy Score, AltRank, and TopicRank. Use when users ask what people are talking about, whether attention is rising or falling, which posts or creators are driving a conversation, how topics or assets compare, what is trending in a market or category, how an account or post is performing, or how to access, export, visualize, or integrate LunarCrush data through lunarcrush.ai, MCP, CLI, or API.
+description: Use LunarCrush to help people understand what is happening across social media and why it matters. Retrieve and explain trending categories and topics, exact keyword activity, cryptocurrencies, stocks, creators, posts, news, historical time series, engagement, mentions, sentiment, social dominance, Galaxy Score, AltRank, and TopicRank. Use when users ask what people are talking about, whether attention is rising or falling, which posts or creators are driving a conversation, how topics or assets compare, what is trending in a market or category, how an account or post is performing, or how to set up, connect, access, export, visualize, or integrate LunarCrush through lunarcrush.ai, MCP, the CLI, or the API.
 ---
 
 # LunarCrush
@@ -50,9 +50,13 @@ Use the best authenticated LunarCrush interface already available:
 
 Honor an interface explicitly requested by the user. If one interface lacks a required filter or data family, use another LunarCrush interface without changing the meaning of the request. Do not present tool selection, commands, or endpoint details unless they help the user or were requested.
 
+If no LunarCrush interface is connected or authenticated yet, help the user set one up instead of guessing at data: follow the Setup section of [references/interfaces.md](references/interfaces.md). If a call fails with an authentication or subscription error, explain what access is missing and how to fix it; do not substitute estimates.
+
 Read [references/interfaces.md](references/interfaces.md) before constructing a command, MCP call, or URL. Read [references/data-semantics.md](references/data-semantics.md) before interpreting or comparing metrics.
 
 ## Build a complete answer
+
+A reliable default flow: resolve the entity with search when its identity is uncertain → get the snapshot → add time series when the question involves change over time → pull top posts and creators when the user asks what is driving it. Skip steps the question does not need.
 
 Lead with the finding, then support it with the smallest useful set of evidence.
 

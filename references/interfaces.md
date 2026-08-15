@@ -2,6 +2,15 @@
 
 Use this reference only when selecting or operating a LunarCrush interface. Keep these implementation details behind the user-facing answer unless the user asks how to reproduce, export, or integrate the data. Confirm live help and tool schemas when available.
 
+## Setup
+
+Use this section when no LunarCrush interface is connected yet or a call fails with an authentication error.
+
+- **MCP**: Add the Streamable HTTP server `https://lunarcrush.ai/mcp` in the user's MCP client. In Claude Code: `claude mcp add --transport http lunarcrush https://lunarcrush.ai/mcp`. Authentication happens in the client's connect flow; the user should never paste an API key into chat.
+- **CLI**: Install with `curl -fsSL https://lunarcrush.ai/install.sh | bash`, then authenticate with `lunarcrush login` (opens a browser) or `lunarcrush login --api-key <key>`. Verify with `lunarcrush whoami`. Docs: `https://lunarcrush.ai/cli`.
+- **HTTP / API key**: An API key comes with a LunarCrush subscription; the user manages keys from their account on the LunarCrush site. Send it as `Authorization: Bearer <API_KEY>` from a secure client configuration, never in chat or in URLs.
+- **Check access**: MCP `auth` or CLI `lunarcrush whoami` reports the account's subscription and rate limits. An authentication failure (401/403) means missing login or plan access; a 429 means rate limiting — wait and retry less frequently. Explain these plainly rather than treating them as empty data.
+
 ## CLI
 
 Prefer CLI output as JSON for analysis and Markdown/default output for quick human inspection.
